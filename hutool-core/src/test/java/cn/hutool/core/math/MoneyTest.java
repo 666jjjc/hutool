@@ -47,6 +47,16 @@ public class MoneyTest {
 	}
 
 	@Test
+	public void allocateZeroRatioTest() {
+		// 比例为0的份额不应分到零头
+		assertArrayEquals(new long[]{0, 1, 0}, cents(new Money("0.01").allocate(new long[]{0, 1, 1})));
+		assertArrayEquals(new long[]{0, -1, 0}, cents(new Money("-0.01").allocate(new long[]{0, 1, 1})));
+		assertArrayEquals(new long[]{0, 0, 1, 0}, cents(new Money("0.01").allocate(new long[]{0, 0, 1, 1})));
+		assertArrayEquals(new long[]{2, 0, 1}, cents(new Money("0.03").allocate(new long[]{1, 0, 1})));
+		assertArrayEquals(new long[]{0, 500, 500}, cents(new Money("10.00").allocate(new long[]{0, 1, 1})));
+	}
+
+	@Test
 	public void allocateReturnsSeparateObjectsTest() {
 		final Money[] shares = new Money("10.01").allocate(3);
 		assertArrayEquals(new long[]{334, 334, 333}, cents(shares));
