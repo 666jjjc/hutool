@@ -772,9 +772,14 @@ public class Money implements Serializable, Comparable<Money> {
 		}
 
 		// 金额为负数时，剩余的零头也为负数
+		// 零头只分配给比例非零的份额，比例为0的份额不参与分配
 		final int step = Long.signum(remainder);
-		for (int i = 0; remainder != 0; i++, remainder -= step) {
+		for (int i = 0; remainder != 0; i++) {
+			if (0 == ratios[i]) {
+				continue;
+			}
 			results[i].cent += step;
+			remainder -= step;
 		}
 
 		return results;
